@@ -645,7 +645,8 @@ function renderConfs(){$('selWrap').hidden=st.lg==='CFB'&&st.picks;if(!isCol(st.
   if(pm){const T2=GEO.teams.CFB,n=[...PICKSET].filter(nm=>{const i=T2.findIndex(x=>x.team===nm);return i>=0&&st.sel.has(i)}).length;$('confOut').textContent=`${n} of ${PICKSET.size}`;return}const T=GEO.teams[st.lg],all=CONFS[st.lg],allOn=all.every(c=>st.confs.has(c));
   $('confs').innerHTML=`<button class="all${allOn?' on':''}" data-c="*" aria-pressed="${allOn}">All</button>`+all.map(c=>{const on=st.confs.has(c);return `<button data-c="${esc(c)}" class="${on?'on':''}" aria-pressed="${on}" title="${esc(c)} · ${T.filter(t=>t.conf===c).length} teams">${esc(c)}</button>`}).join('');
   const n=all.filter(c=>st.confs.has(c)).length;$('confOut').textContent=`${n} of ${all.length}`;}
-$('pickMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.picks=b.dataset.v==='1';
+$('pickMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const was=st.picks;st.picks=b.dataset.v==='1';if(was===st.picks)return;
+  if(st.picks)st.sel=new Set(GEO.teams[st.lg].map((_,i)=>i));else{st.confs=new Set(CONFS[st.lg]);st.sel=new Set()}
   renderConfs();drawPins();render();fitLeague(600)});
 $('picksList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;st.sel.has(i)?st.sel.delete(i):st.sel.add(i);renderConfs();render()});
 $('confs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,all=CONFS[st.lg];
