@@ -352,7 +352,7 @@ body.hcp .ksent{color:#FFE9D6}
   <div class="stepl"><i>1</i>Choose your audience</div>
   <div class="aud" id="audCards" role="group" aria-label="Audience">
     <button type="button" class="audc" data-aud="con" aria-pressed="false"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg></span><b>Consumers</b><span class="d">Fans with obesity at the games you sponsor, plus the people they tell in their communities.</span><em>Fans in the stands →</em></button>
-    <button type="button" class="audc hc" data-aud="hcp" aria-pressed="false"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/><path d="M12 10.5v5M9.5 13h5"/></svg></span><b>HCPs</b><span class="d">Healthcare provider locations within a set distance of the venues you sponsor.</span><em>644 HCP locations mapped →</em></button>
+    <button type="button" class="audc hc" data-aud="hcp" aria-pressed="false"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/><path d="M12 10.5v5M9.5 13h5"/></svg></span><b>HCPs</b><span class="d">HCP targets within a set distance of the venues you sponsor.</span><em>644 HCP targets mapped →</em></button>
   </div>
   <div id="step2" class="wait">
     <div class="stepl"><i>2</i>Choose a league or college sport</div>
@@ -407,10 +407,10 @@ body.hcp .ksent{color:#FFE9D6}
       <div class="f hcp-only">
         <label for="ovlR" class="lbl"><span>Coverage radius<button type="button" class="ib" data-for="hcpNote" aria-expanded="false" aria-label="About coverage radius">i</button></span> <output id="ovlROut">50 mi</output></label>
         <div class="single"><div class="tr"></div><div class="fill" id="ovlFill"></div><input type="range" id="ovlR" min="10" max="150" step="5" value="50"></div>
-        <span class="note pop" id="hcpNote">An HCP location counts as reached when it is within this distance of at least one selected venue. Each location is counted once, even if it is near several venues.</span>
+        <span class="note pop" id="hcpNote">An HCP target counts as reached when it is within this distance of at least one selected venue. Each target is counted once, even if it is near several venues.</span>
       </div>
       <div class="f hcp-only">
-        <div class="hcpx"><b>644 HCP locations</b> are plotted on the map. Orange dots inside a ring are within reach of a selected venue.</div>
+        <div class="hcpx"><b>644 HCP targets</b> are plotted on the map. Orange dots inside a ring are within reach of a selected venue.</div>
       </div>
     </div>
     <button class="ctabtn" id="ctaBtn"><span id="ctaTxt">Get Your Fan Strategy</span> <span aria-hidden="true">→</span></button>
@@ -439,7 +439,7 @@ body.hcp .ksent{color:#FFE9D6}
           <g id="pins"></g><rect class="selbox" id="selbox" width="0" height="0" visibility="hidden"/>
         </svg>
         <div class="maptag"><b id="mapTitle"></b><span>Click a badge to include or leave out · scroll to zoom</span></div>
-        <div class="legend"><span><i></i>Included</span><span><i class="o"></i>Left out</span><span class="con-only">Size = capacity</span><span class="hcp-only"><i class="h"></i>HCP location</span><span class="hcp-only"><i class="h in"></i>Within reach</span></div>
+        <div class="legend"><span><i></i>Included</span><span><i class="o"></i>Left out</span><span class="con-only">Size = capacity</span><span class="hcp-only"><i class="h"></i>HCP target</span><span class="hcp-only"><i class="h in"></i>Within reach</span></div>
         <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stadiums" style="font-size:13px">Fit</button></div>
         <div class="tip" id="tip"></div>
       </div>
@@ -712,7 +712,7 @@ function renderOvl(){if(!st.ovl)return;const sel=lastRows.filter(r=>r.on),n=st.h
   const L=LEAGUES[st.lg],vw=isCol(st.lg)&&L.sport==='basketball'?'arena':VW(st.lg),pc=OVL.length?n/OVL.length*100:0,pcT=(pc<10&&pc>0?pc.toFixed(1):Math.round(pc))+'%';
   $('kTitle').textContent=`HCP reach · ${lgLabel()} · ${st.ovlR} mi`;
   $('kBig').textContent=full(n);
-  $('kCap').textContent=`HCP locations within ${st.ovlR} miles of the ${sel.length} selected ${vw}${sel.length===1?'':'s'}, out of ${OVL.length} mapped.`;
+  $('kCap').textContent=`HCP targets within ${st.ovlR} miles of the ${sel.length} selected ${vw}${sel.length===1?'':'s'}, out of ${OVL.length} mapped.`;
   $('kVen').textContent=pcT;$('kVenL').textContent='coverage';
   $('kCom').textContent=sel.length;$('kComL').textContent=`${vw}s selected`;
   $('kShare').textContent=st.ovlR+' mi';$('kShareL').textContent='coverage radius';
@@ -744,7 +744,7 @@ function showTip(g,cx,cy){
   } else
   tip.innerHTML=`<h3>${esc(r.team)}</h3><div class="m">${esc(r.venue)} · ${esc(r.city)}${r.conf?` · <b style="color:var(--blue2)">${esc(r.conf)}</b>`:''}</div>${st.cond!==NOCOND?`<div class="m">${CAN.has(r.st)?'Canadian venue · U.S. national rate':`${esc(r.st)} rate vs U.S. · ×${r.lm.toFixed(2)}`}</div>`:''}<dl>
   <dt>Capacity</dt><dd>${full(r.cap)}</dd><dt>Fans per ${LEAGUES[st.lg].unit}</dt><dd>${full(r.A)}</dd>
-  ${st.ovl?`<dt>HCP locations within ${st.ovlR} mi</dt><dd style="color:#FF9A3C">${full(r.hcp||0)}</dd>`:`<dt>Unique fans reached</dt><dd>${full(r.uniq)}</dd><dt>Fan reach</dt><dd style="color:var(--green)">${full(r.target)}</dd>`}</dl>
+  ${st.ovl?`<dt>HCP targets within ${st.ovlR} mi</dt><dd style="color:#FF9A3C">${full(r.hcp||0)}</dd>`:`<dt>Unique fans reached</dt><dd>${full(r.uniq)}</dd><dt>Fan reach</dt><dd style="color:var(--green)">${full(r.target)}</dd>`}</dl>
   <div class="m" style="margin:8px 0 0">${r.on?'Included · click to leave out':'Left out · click to include'}</div>`;
   let x=cx-fb.left+14,y=cy-fb.top+14;const th=tip.offsetHeight||200;if(x+270>fb.width)x=cx-fb.left-274;if(y+th>fb.height)y=Math.max(4,cy-fb.top-th-10);
   tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;
@@ -826,14 +826,14 @@ let lastSum=null;
 const COLS=[['team','Team',0],['cap','Capacity',1],['A','Fans / '+'game',1],['uniq','Unique fans',1],['target','Fan reach',1],['tot','Total reach',1],['imp','Reach visits',1]];
 function renderTable(rows){
   const t=$('tbl'),L=LEAGUES[st.lg];
-  const LC=st.cond!==NOCOND;let cols=L.track?[COLS[0],['ev','Cup races',1],...COLS.slice(1)]:COLS;if(LC)cols=[cols[0],['lm','State rate ×',1],...cols.slice(1)];if(st.ovl)cols=[...cols,['hcp','HCP locations nearby',1]];
+  const LC=st.cond!==NOCOND;let cols=L.track?[COLS[0],['ev','Cup races',1],...COLS.slice(1)]:COLS;if(LC)cols=[cols[0],['lm','State rate ×',1],...cols.slice(1)];if(st.ovl)cols=[...cols,['hcp','HCP targets nearby',1]];
   t.tHead.innerHTML='<tr><th style="cursor:default"><span hidden>Include</span></th>'+cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}" aria-sort="${st.sort===k?(st.dir<0?'descending':'ascending'):'none'}">${(L.track&&k==='team'?'Track':l).replace('game',L.unit)}${st.sort===k?(st.dir<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>';
   const s=[...rows].sort((a,b)=>{const k=st.sort;return (typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k])*st.dir});
   t.tBodies[0].innerHTML=s.map(r=>`<tr class="${r.on?'':'offr'}"><td><input type="checkbox" class="chk" data-i="${r.i}" ${r.on?'checked':''} aria-label="Include ${esc(r.team)}"></td>
   <td><div class="tm"><span class="mini" style="background:${r.col};color:${r.txt}${r.ab.length>3?';font-size:8px':''}">${r.ab}</span><div>${esc(r.team)}<small>${L.track?`${esc(r.city)} · ${esc(r.owner)}`:`${esc(r.venue)} · ${esc(r.city)}${r.conf?' · '+esc(r.conf):''}`}</small></div></div></td>
   ${LC?`<td class="n" title="${CAN.has(r.st)?'Canadian venue: U.S. national rate used':'State rate ÷ U.S. rate'}">${r.st} ×${r.lm.toFixed(2)}</td>`:''}${L.track?`<td class="n">${r.ev}</td>`:''}<td class="n">${full(r.cap)}</td><td class="n">${full(r.A)}</td><td class="n">${full(r.uniq)}</td><td class="n">${full(r.target)}</td><td class="n" style="font-weight:700">${full(r.tot)}</td><td class="n">${full(r.imp)}</td>${st.ovl?`<td class="n" style="color:#FF9A3C">${full(r.hcp||0)}</td>`:''}</tr>`).join('');
   const on=rows.filter(r=>r.on),S=k=>full(on.reduce((x,r)=>x+r[k],0));
-  t.tFoot.innerHTML=`<tr><td></td><td>Selected (${on.length})</td>${LC?'<td></td>':''}${L.track?`<td class="n">${S('ev')}</td>`:''}<td class="n">${S('cap')}</td><td class="n">${S('A')}</td><td class="n">${S('uniq')}</td><td class="n">${S('target')}</td><td class="n">${S('tot')}</td><td class="n">${S('imp')}</td>${st.ovl?`<td class="n" title="Unique locations within reach of any selected venue">${full(st.hcpN||0)}</td>`:''}</tr>`;
+  t.tFoot.innerHTML=`<tr><td></td><td>Selected (${on.length})</td>${LC?'<td></td>':''}${L.track?`<td class="n">${S('ev')}</td>`:''}<td class="n">${S('cap')}</td><td class="n">${S('A')}</td><td class="n">${S('uniq')}</td><td class="n">${S('target')}</td><td class="n">${S('tot')}</td><td class="n">${S('imp')}</td>${st.ovl?`<td class="n" title="Unique HCP targets within reach of any selected venue">${full(st.hcpN||0)}</td>`:''}</tr>`;
 }
 function renderSrc(){const rows=Object.entries(LSRC).map(([c,x])=>{const r=LRATE[c];const top=r?Object.entries(r).sort((a,b)=>b[1][0]-a[1][0]):[];
   return `<tr><td><b>${esc(c)}</b></td><td>${esc(x.src)}${x.url?`<br><a href="${x.url}" target="_blank" rel="noopener" style="color:var(--blue2)">${esc(x.url.replace(/^https:\/\//,''))}</a>`:''}</td><td>${esc(x.yr)}</td><td>${esc(x.measure)}<br><span style="color:var(--mut)">${esc(x.us)}</span>${top.length?`<br><span style="color:var(--mut)">Highest ${top[0][0]} ${(+top[0][1][0]).toFixed(1)} · lowest ${top[top.length-1][0]} ${(+top[top.length-1][1][0]).toFixed(1)}</span>`:''}</td></tr>`}).join('');
@@ -874,14 +874,14 @@ $('p-ass').addEventListener('change',e=>{if(e.target.id==='pcSel'){$('p-ass').da
 $('p-ass').addEventListener('click',e=>{if(e.target.id==='resetAss'){ASS=clone(DEF_ASS);PREV=clone(DEF_PREV);save();renderAss();render()}});
 
 function hcpBrief(s){const top=[...s.on].sort((a,b)=>(b.hcp||0)-(a.hcp||0)).slice(0,5);
-  $('brief').innerHTML=`<div class="brief"><div><span>Audience</span><b>HCP locations within ${st.ovlR} miles of the selected ${s.vw||'stadium'}s · ${esc(lgLabel())}</b></div><div><span>HCP locations reached</span><b style="color:#FF9A3C">${full(s.hcpN||0)} of ${OVL.length}</b></div>
+  $('brief').innerHTML=`<div class="brief"><div><span>Audience</span><b>HCP targets within ${st.ovlR} miles of the selected ${s.vw||'stadium'}s · ${esc(lgLabel())}</b></div><div><span>HCP targets reached</span><b style="color:#FF9A3C">${full(s.hcpN||0)} of ${OVL.length}</b></div>
    <div><span>Coverage</span><b>${s.hcpPc||'0%'}</b></div><div><span>${s.L.track?'Tracks':'Venues'} selected</span><b>${s.on.length}</b></div></div>
-   ${top.length?`<p class="note" style="margin:0 0 4px">Venues with the most HCP locations nearby</p><ul class="tops">${top.map(r=>`<li><span>${esc(r.team)}</span><b>${full(r.hcp||0)}</b></li>`).join('')}</ul>`:'<p class="note">No venues selected yet.</p>'}`;
+   ${top.length?`<p class="note" style="margin:0 0 4px">Venues with the most HCP targets nearby</p><ul class="tops">${top.map(r=>`<li><span>${esc(r.team)}</span><b>${full(r.hcp||0)}</b></li>`).join('')}</ul>`:'<p class="note">No venues selected yet.</p>'}`;
   $('reqForm').hidden=false;$('reqDone').hidden=true;
   try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
 function briefText(){const s=lastSum;if(!s)return '';
   if(st.ovl){const top=[...s.on].sort((a,b)=>(b.hcp||0)-(a.hcp||0)).slice(0,5);
-    return [`Superfan Health · HCP strategy request · Prepared for Viking Therapeutics`,`Audience: HCP locations within ${st.ovlR} miles of the selected venues`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Venues: ${s.on.length} of ${lastRows.length}`,`HCP locations reached: ${full(s.hcpN||0)} of ${OVL.length} (${s.hcpPc||'0%'})`,`Top venues: ${top.map(r=>`${r.team} (${full(r.hcp||0)})`).join('; ')}`].join('\n')}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
+    return [`Superfan Health · HCP strategy request · Prepared for Viking Therapeutics`,`Audience: HCP targets within ${st.ovlR} miles of the selected venues`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Venues: ${s.on.length} of ${lastRows.length}`,`HCP targets reached: ${full(s.hcpN||0)} of ${OVL.length} (${s.hcpPc||'0%'})`,`Top venues: ${top.map(r=>`${r.team} (${full(r.hcp||0)})`).join('; ')}`].join('\n')}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
   return [`Superfan Health · Fan strategy request · Prepared for Viking Therapeutics`,`Viking indication: ${st.mode==='pharma'?brand()[0]+' ('+brand()[1]+')':'n/a'}`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Audience: ${$('kTitle').textContent.replace(/^(Fan|Total) reach · /,'')}`,`${s.L.track?'Tracks':'Stadiums'}: ${s.on.length} of ${lastRows.length}`,`Events: ${s.evTxt}`,
    `Total reach: ${full(s.tot)} (${st.mult}× community multiplier)`,`Fan reach at the venue: ${full(s.tgt)} unique fans`,`Community reach: ${full(s.com)}`,`Fan reach visits: ${full(s.imp)}`,`Total attendance: ${full(s.att)}`,`Top stadiums: ${top.map(r=>`${r.team} (${full(r.target)})`).join('; ')}`,`Estimates use placeholder assumptions.`].join('\n')}
 $('ctaBtn').addEventListener('click',()=>{const s=lastSum;if(!s)return;if(st.ovl){hcpBrief(s);return}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
