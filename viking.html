@@ -289,6 +289,50 @@ tfoot td{font-weight:700;border-bottom:0}
 @media(max-width:980px){.work{height:auto;min-height:0;display:flex;flex-direction:column;gap:14px;padding:14px 16px}.stage{position:static;display:flex;flex-direction:column;gap:14px}
 .mapc{position:relative;inset:auto;border-radius:20px;border:1px solid var(--line)}.ctl,.kpi{position:static;width:auto;height:auto;max-height:none;box-shadow:none;align-self:stretch}.ctl{order:-1}.legend{left:12px;bottom:12px}}
 .ksent{margin:6px 0 0;font-size:14px;line-height:1.4;color:#DDE4FF;max-width:52ch;text-wrap:pretty}
+
+/* v6: audience step, simplified Viking controls */
+.stepl{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font:800 13px 'Archivo',sans-serif;color:#C9D2E6;text-transform:uppercase;letter-spacing:.06em}
+.stepl i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;letter-spacing:0}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;max-width:920px}
+.audc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.audc:hover{transform:translateY(-3px);border-color:var(--blue2)}
+.audc .aic{grid-row:1/4;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(31,75,255,.16);color:var(--blue2)}
+.audc .aic svg{width:30px;height:30px}
+.audc b{font:800 28px/1.05 'Archivo',sans-serif;letter-spacing:-.02em}
+.audc .d{color:var(--mut);font-size:14px;line-height:1.45}
+.audc em{font:700 13px 'Archivo',sans-serif;font-style:normal;color:var(--blue2);margin-top:4px}
+.audc.on{border-color:var(--blue);background:linear-gradient(135deg,#0A1A3F,rgba(31,75,255,.45));box-shadow:0 0 0 1px var(--blue),0 14px 34px rgba(31,75,255,.25)}
+.audc.on .d{color:#DDE4FF}
+.audc.hc .aic{background:rgba(232,131,58,.16);color:#FF9A3C}.audc.hc em{color:#FF9A3C}
+.audc.hc.on{border-color:#E8833A;background:linear-gradient(135deg,#2A1406,rgba(232,131,58,.35));box-shadow:0 0 0 1px #E8833A,0 14px 34px rgba(232,131,58,.22)}
+#step2{transition:opacity .25s}
+#step2.wait{opacity:.32;pointer-events:none;filter:saturate(.4)}
+#audSeg{background:#05070D;border:1px solid var(--line2)}
+#audSeg button{color:#C9D2E6;font-weight:700}
+#audSeg button:hover{color:#fff}
+#audSeg button.on{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(31,75,255,.45)}
+#audSeg button[data-v=hcp].on{background:#E8833A;color:#140A02;box-shadow:0 2px 10px rgba(232,131,58,.45)}
+body.hcp .con-only{display:none!important}
+body:not(.hcp) .hcp-only{display:none!important}
+.tgt{display:grid;gap:3px;padding:11px 13px;border-radius:14px;background:rgba(31,75,255,.12);border:1px solid rgba(124,152,255,.35)}
+.tgt b{font:700 15px 'Archivo',sans-serif}
+.tgt span{font-size:12px;line-height:1.4;color:#C9D2E6}
+.tgt .tsrc{display:flex;align-items:center;gap:6px;color:#7FE3C2;font-weight:600}
+.tgt .tsrc i{width:7px;height:7px;border-radius:50%;background:#3FD0A2;flex:none}
+.hcpx{font-size:12px;line-height:1.45;color:#C9D2E6;padding:10px 12px;border-radius:14px;background:rgba(232,131,58,.1);border:1px solid rgba(232,131,58,.35)}
+.hcpx b{color:#FFB46B}
+#ovlFill{background:#E8833A}
+.hcp-only input[type=range]::-webkit-slider-thumb{border-color:#E8833A}
+.hcp-only input[type=range]::-moz-range-thumb{border-color:#E8833A}
+.confs{flex-wrap:nowrap;gap:4px}
+.confs button{flex:1 1 auto;justify-content:center;min-height:32px;padding:0 6px;font-size:12px;white-space:nowrap;gap:0}
+.legend i.h{border:0;width:8px;height:8px;background:#E8833A;opacity:.55}
+.legend i.h.in{opacity:1;background:#FF9A3C}
+body.hcp .kpi{background:linear-gradient(135deg,rgba(42,20,6,.94),rgba(232,131,58,.85))}
+body.hcp .kpi .sub span{color:#FFE2C7}
+body.hcp .ksent{color:#FFE9D6}
+.hcp-only .lbl output{color:#FF9A3C}
+.single #ovlR{-webkit-appearance:none;appearance:none;accent-color:auto;height:30px;background:none}
 </style>
 </head>
 <body>
@@ -302,63 +346,74 @@ tfoot td{font-weight:700;border-bottom:0}
 </header>
 
 <section class="pick" id="pick">
-  <p class="vk"><span class="vkp">Prepared for <span class="vkl" role="img" aria-label="Viking Therapeutics"></span></span><span>Estimates start on obesity (VK2735); switch to MASH with liver fibrosis (VK2809), or to any condition, in the left panel.</span></p>
-  <h1 id="pickH">Which league do you want to sponsor?</h1>
-  <p class="lead">Choose Pro or College at the top. Pick a pro league, or a college sport and its conferences, to map the venues. You can then set a health condition, sex, age range and number of home games to estimate how many fans a sponsorship could reach.</p>
-  <div id="lgcards"></div>
-  <p class="note" style="margin-top:22px">Stadiums and capacities are approximate for the 2026 seasons. Fan demographics and condition rates are placeholder assumptions until we get team, league or purchased data. You can edit them under Assumptions.</p>
+  <p class="vk"><span class="vkp">Prepared for <span class="vkl" role="img" aria-label="Viking Therapeutics"></span></span><span>Reach estimates for obesity (VK2735), using state-by-state obesity rates from the CDC.</span></p>
+  <h1 id="pickH">Who do you want to reach?</h1>
+  <p class="lead">Start with your audience, then pick a league or college sport to map the venues.</p>
+  <div class="stepl"><i>1</i>Choose your audience</div>
+  <div class="aud" id="audCards" role="group" aria-label="Audience">
+    <button type="button" class="audc" data-aud="con" aria-pressed="false"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg></span><b>Consumers</b><span class="d">Fans with obesity at the games you sponsor, plus the people they tell in their communities.</span><em>Fans in the stands →</em></button>
+    <button type="button" class="audc hc" data-aud="hcp" aria-pressed="false"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/><path d="M12 10.5v5M9.5 13h5"/></svg></span><b>HCPs</b><span class="d">Healthcare provider locations within a set distance of the venues you sponsor.</span><em>644 HCP locations mapped →</em></button>
+  </div>
+  <div id="step2" class="wait">
+    <div class="stepl"><i>2</i>Choose a league or college sport</div>
+    <div id="lgcards"></div>
+  </div>
+  <p class="note" style="margin-top:22px">Stadiums and capacities are approximate for the 2026 seasons. Fan sex and age mixes are placeholder assumptions until we get team, league or purchased data. Obesity rates use CDC state data (BRFSS 2025); see Sources under the map.</p>
 </section>
 
 <div id="app" hidden>
 <div class="work">
   <aside class="card ctl" aria-label="Targeting" data-avoid="left">
     <div class="ctlscroll">
+      <div class="f">
+        <span class="lbl">Audience</span>
+        <div class="seg two" id="audSeg" role="group" aria-label="Audience"><button data-v="con">Consumers</button><button data-v="hcp">HCPs</button></div>
+      </div>
       <div class="f" id="confWrap" hidden>
         <div class="seg two" id="pickMode" role="group" aria-label="Team selection" hidden><button data-v="1" class="on">Our Picks</button><button data-v="0">You Choose</button></div>
         <span class="lbl"><span id="confLbl">Conferences</span> <output id="confOut"></output></span>
         <div class="confs" id="confs" role="group" aria-label="Conferences"></div>
         <div class="picks" id="picksList" hidden></div>
       </div>
-      <div class="f">
-        <span class="lbl"><span>Target by<button type="button" class="ib" data-for="tgtPop" aria-expanded="false" aria-label="About targeting">i</button></span></span>
-        <div class="note pop" id="tgtPop"><div class="brandcard" id="brandCard" hidden></div><span id="condNote" hidden></span><span id="tgtDef">Pick a condition to count only fans who have it, or None to count every fan in the chosen sex and age range.</span></div>
-        <div class="seg two" id="mode" role="group" aria-label="Target by"><button data-v="cond">Condition</button><button data-v="pharma" class="on" aria-label="Viking"><span class="vkw"></span></button></div>
-        <div id="condWrap" hidden><label for="condSel" class="sr">Health condition</label><select class="field sel" id="condSel"></select></div>
-        <div id="pharmaWrap" class="f">
-          <div class="pair" style="grid-template-columns:1fr"><label for="coSel" class="sr">Pharma company</label><select class="field sel" id="coSel" hidden></select>
-          <label for="brSel" class="sr">Viking indication</label><select class="field sel" id="brSel"></select></div>
-          <label for="elig" class="lbl"><span>People who fit the indication<button type="button" class="ib" data-for="eligNote" aria-expanded="false" aria-label="About this slider">i</button></span> <output id="eligOut"></output></label>
-          <div class="single"><div class="tr"></div><div class="fill" id="eligFill"></div><input type="range" id="elig" min="1" max="100" step="1" value="90"></div>
-          <span class="note pop" id="eligNote"></span>
-        </div>
-        
+      <div class="f" id="selWrap">
+        <span class="lbl"><span id="venLbl">Stadiums</span> <output id="selOut"></output></span>
+        <div class="btns"><button class="btn" id="selAll">All</button><button class="btn" id="selNone">Clear</button><button class="btn" id="boxBtn" aria-pressed="false">Draw a box</button></div>
       </div>
-      <div class="f">
+      <div class="f con-only">
+        <span class="lbl"><span>Target<button type="button" class="ib" data-for="tgtPop" aria-expanded="false" aria-label="About the obesity data">i</button></span></span>
+        <div class="tgt"><b>Fans with obesity</b><span>VK2735 · 100% of fans with obesity counted</span><span class="tsrc"><i></i>State-by-state obesity rates · CDC</span></div>
+        <div class="note pop" id="tgtPop"></div>
+      </div>
+      <div class="f con-only">
         <span class="lbl">Sex</span>
         <div class="seg" id="sex" role="group" aria-label="Sex"><button data-v="f">Female</button><button data-v="m">Male</button><button data-v="b" class="on">Both</button></div>
       </div>
-      <div class="f">
+      <div class="f con-only">
         <span class="lbl">Age range <output id="ageOut"></output></span>
         <div class="dual"><div class="tr"></div><div class="fill" id="ageFill"></div>
           <input type="range" id="ageLo" min="0" max="85" step="1" value="18" aria-label="Minimum age">
           <input type="range" id="ageHi" min="0" max="85" step="1" value="85" aria-label="Maximum age"></div>
       </div>
-      <div class="f">
+      <div class="f con-only">
         <label for="games" class="lbl"><span><span id="gamesLbl">Home games sponsored</span><button type="button" class="ib" data-for="gamesNote" aria-expanded="false" aria-label="About home games">i</button></span> <output id="gamesOut"></output></label>
         <div class="single"><div class="tr"></div><div class="fill" id="gamesFill"></div><input type="range" id="games" min="1" max="41" step="1" value="41"></div>
         <span class="note pop" id="gamesNote"></span>
       </div>
-      <div class="f">
+      <div class="f con-only">
         <label for="mult" class="lbl"><span>Community multiplier<button type="button" class="ib" data-for="multNote" aria-expanded="false" aria-label="About the community multiplier">i</button></span> <output id="multOut"></output></label>
         <div class="single"><div class="tr"></div><div class="fill" id="multFill"></div><input type="range" id="mult" min="0" max="10" step="0.5" value="2"></div>
         <span class="note pop" id="multNote"></span>
       </div>
-      <div class="f">
-        <span class="lbl"><span id="venLbl">Stadiums</span> <output id="selOut"></output></span>
-        <div class="btns"><button class="btn" id="selAll">All</button><button class="btn" id="selNone">Clear</button><button class="btn" id="boxBtn" aria-pressed="false">Draw a box</button></div>
+      <div class="f hcp-only">
+        <label for="ovlR" class="lbl"><span>Coverage radius<button type="button" class="ib" data-for="hcpNote" aria-expanded="false" aria-label="About coverage radius">i</button></span> <output id="ovlROut">50 mi</output></label>
+        <div class="single"><div class="tr"></div><div class="fill" id="ovlFill"></div><input type="range" id="ovlR" min="10" max="150" step="5" value="50"></div>
+        <span class="note pop" id="hcpNote">An HCP location counts as reached when it is within this distance of at least one selected venue. Each location is counted once, even if it is near several venues.</span>
+      </div>
+      <div class="f hcp-only">
+        <div class="hcpx"><b>644 HCP locations</b> are plotted on the map. Orange dots inside a ring are within reach of a selected venue.</div>
       </div>
     </div>
-    <button class="ctabtn" id="ctaBtn">Get Your Fan Strategy <span aria-hidden="true">→</span></button>
+    <button class="ctabtn" id="ctaBtn"><span id="ctaTxt">Get Your Fan Strategy</span> <span aria-hidden="true">→</span></button>
   </aside>
 
   <section class="stage">
@@ -367,8 +422,8 @@ tfoot td{font-weight:700;border-bottom:0}
         <div class="kt" id="kTitle" hidden></div>
         <div class="big" id="kBig">0</div><p class="ksent" id="kCap"></p>
         <div class="sub">
-          <div><b id="kVen"></b><span>At the venue</span></div>
-          <div><b id="kCom"></b><span>In the community</span></div>
+          <div><b id="kVen"></b><span id="kVenL">At the venue</span></div>
+          <div><b id="kCom"></b><span id="kComL">In the community</span></div>
           <div><b id="kShare"></b><span id="kShareL">of fans match the condition</span></div>
         </div>
       </div>
@@ -384,15 +439,7 @@ tfoot td{font-weight:700;border-bottom:0}
           <g id="pins"></g><rect class="selbox" id="selbox" width="0" height="0" visibility="hidden"/>
         </svg>
         <div class="maptag"><b id="mapTitle"></b><span>Click a badge to include or leave out · scroll to zoom</span></div>
-        <div class="ovl" id="ovl">
-          <button type="button" id="ovlBtn" aria-pressed="false"><i></i>Show locations <small>644</small></button>
-          <div id="ovlBox" hidden>
-            <div class="ovls"><b id="ovlPct">0%</b><span id="ovlTxt"></span></div>
-            <label for="ovlR" class="ovll">Coverage radius <output id="ovlROut">50 mi</output></label>
-            <input type="range" id="ovlR" min="10" max="150" step="5" value="50">
-          </div>
-        </div>
-        <div class="legend"><span><i></i>Included</span><span><i class="o"></i>Left out</span><span>Size = capacity</span></div>
+        <div class="legend"><span><i></i>Included</span><span><i class="o"></i>Left out</span><span class="con-only">Size = capacity</span><span class="hcp-only"><i class="h"></i>HCP location</span><span class="hcp-only"><i class="h in"></i>Within reach</span></div>
         <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stadiums" style="font-size:13px">Fit</button></div>
         <div class="tip" id="tip"></div>
       </div>
@@ -432,7 +479,7 @@ tfoot td{font-weight:700;border-bottom:0}
     <label>Work email<input class="field" required type="email" name="e" autocomplete="email"></label>
     <label>Company<input class="field" name="c" autocomplete="organization"></label>
     <label class="w">Anything we should know?<textarea class="field" name="m" rows="3" style="padding:10px 12px"></textarea></label>
-    <div class="w btns"><button class="ctabtn" type="submit" style="min-height:48px;font-size:15px">Request my fan strategy</button><button class="btn" type="button" id="copyBrief">Copy summary</button></div>
+    <div class="w btns"><button class="ctabtn" type="submit" id="reqBtn" style="min-height:48px;font-size:15px">Request my fan strategy</button><button class="btn" type="button" id="copyBrief">Copy summary</button></div>
   </form>
   <div id="reqDone" class="banner" hidden></div>
 </dialog>
@@ -564,9 +611,8 @@ function dotsSVG(lg){
 const card=k=>{const L=LEAGUES[k],t=L.track?GEO.teams[k].filter(x=>x.cup.length):GEO.teams[k],cap=t.reduce((x,y)=>x+y.cap,0);
   return `<button class="lgc" data-lg="${k}">${dotsSVG(k)}<b>${L.college?L.short:k}</b><span class="n">${esc(L.name)}</span>${L.college?`<span class="n2">${CONFS[k].join(' · ')}</span>`:''}
   <dl>${L.college?`<div><dt>Teams</dt><dd>${t.length}</dd></div><div><dt>Conferences</dt><dd>${CONFS[k].length}</dd></div>`:L.track?`<div><dt>Cup tracks</dt><dd>${t.filter(x=>x.cup.length).length}</dd></div><div><dt>Cup races</dt><dd>${L.T}</dd></div>`:`<div><dt>Teams</dt><dd>${t.length}</dd></div><div><dt>Home ${L.unit==='match'?'matches':'games'}</dt><dd>${L.H}</dd></div>`}<div><dt>Total seats</dt><dd>${fmt(cap)}</dd></div></dl></button>`};
-function renderPick(){const ks=Object.keys(LEAGUES).filter(k=>grpOf(k)===st.group);
-  $('pickH').textContent=st.group==='college'?'Which college sport do you want to sponsor?':'Which league do you want to sponsor?';
-  $('lgcards').innerHTML=`<div class="pkh">${st.group==='college'?'College':'Professional'}</div><div class="lg">${ks.map(card).join('')}</div>`;}
+function renderPick(){const sec=g=>`<div class="pkh">${g==='college'?'College':'Professional'}</div><div class="lg">${Object.keys(LEAGUES).filter(k=>grpOf(k)===g).map(card).join('')}</div>`;
+  $('lgcards').innerHTML=sec('pro')+sec('college');}
 function renderTabs(){$('tabs').innerHTML=Object.keys(LEAGUES).filter(k=>grpOf(k)===st.group).map(k=>`<button data-lg="${k}">${LEAGUES[k].short||k}</button>`).join('');
   for(const b of $('lvl').children)b.classList.toggle('on',b.dataset.g===st.group);setTabs()}
 $('lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.g===st.group)return;st.group=b.dataset.g;renderTabs();renderPick();
@@ -579,29 +625,11 @@ renderTabs();
 
 /* ---------- controls ---------- */
 const setSex=v=>{st.sex=v;for(const x of $('sex').children)x.classList.toggle('on',x.dataset.v===v)};
-$('condSel').innerHTML=`<option value="${NOCOND}">None (all fans)</option>`+CONDS.map(c=>`<option>${c}</option>`).join('');$('condSel').value=NOCOND;
-$('coSel').innerHTML=Object.keys(PHARMA).map(c=>`<option>${c}</option>`).join('');
 const brand=()=>PHARMA[st.co][st.br];
-function fillBrands(){$('brSel').innerHTML=PHARMA[st.co].map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');$('brSel').value=st.br}
-function applyTarget(quiet){
-  if(st.mode==='pharma'){const b=brand(),key=st.co+'|'+b[0];st.cond=b[3];st.elig=st.eligMap[key]??b[4];
-    $('brandCard').innerHTML=`<b>${esc(b[0])}</b><br>${esc(b[2])}.<br><span>Viking program: ${esc(b[1])}.</span><br><span style="color:var(--yel)">Investigational · not FDA approved</span>${b[3]==='Obesity'?OBES_SRC:''}${srcHTML(b[3])}`;
-    $('elig').value=st.elig;$('eligNote').textContent=`Share of people with ${lcc(b[3])} counted for this indication. Placeholder: ${b[5]}.`;
-  } else st.cond=$('condSel').value;
-  if(st.cond==='Prostate cancer'){if(st.sex!=='m'){st.prevSex=st.sex;setSex('m')}}
-  else if(st.prevSex){setSex(st.prevSex);st.prevSex=null}
-  const notes={'MASH':'MASH is metabolic dysfunction-associated steatohepatitis, an advanced form of fatty liver disease.','Prostate cancer':'Prostate cancer affects men only, so sex is set to Male.','Breast cancer':'About 1% of breast cancers occur in men; both are counted.'};
-  if(st.mode!=='pharma'&&LSRC[st.cond]){$('condNote').innerHTML=`<b>${esc(st.cond)}</b>`+(notes[st.cond]?`<br>${esc(notes[st.cond])}`:'')+(st.cond==='Obesity'?OBES_SRC:'')+srcHTML(st.cond);notes[st.cond]=notes[st.cond]||1}else $('condNote').textContent=notes[st.cond]||'';$('condNote').hidden=st.mode==='pharma'||!notes[st.cond];
-  $('brandCard').hidden=st.mode!=='pharma';$('tgtDef').hidden=st.mode==='pharma'||!!notes[st.cond];
-  if(quiet===true)return;renderAss();render();
-}
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;for(const x of $('mode').children)x.classList.toggle('on',x===b);
-  $('condWrap').hidden=st.mode!=='cond';$('pharmaWrap').hidden=st.mode!=='pharma';applyTarget()});
-$('condSel').addEventListener('change',()=>applyTarget());
-$('coSel').addEventListener('change',e=>{st.co=e.target.value;st.br=0;fillBrands();applyTarget()});
-$('brSel').addEventListener('change',e=>{st.br=+e.target.value;applyTarget()});
-$('elig').addEventListener('input',e=>{st.elig=+e.target.value;st.eligMap[st.co+'|'+brand()[0]]=st.elig;render()});
-fillBrands();applyTarget(true);
+function applyTarget(quiet){st.mode='pharma';st.co='Viking Therapeutics';st.br=0;st.cond='Obesity';st.elig=100;
+  $('tgtPop').innerHTML=`<b>Fans with obesity (VK2735)</b><br>Everyone with obesity in the chosen sex and age range is counted (100%). VK2735 is investigational and not FDA approved.`+OBES_SRC+srcHTML('Obesity');
+  if(quiet===true)return;renderAss();render()}
+applyTarget(true);
 $('sex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.prevSex=null;setSex(b.dataset.v);render()});
 ['ageLo','ageHi'].forEach(id=>$(id).addEventListener('input',()=>{let lo=+$('ageLo').value,hi=+$('ageHi').value;
   if(lo>hi){if(document.activeElement.id==='ageLo'){lo=hi}else{hi=lo}$('ageLo').value=lo;$('ageHi').value=hi}st.lo=lo;st.hi=hi;render()}));
@@ -611,11 +639,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b)retu
 function renderPicks(){const T=teamsOf('CFB');
   $('picksList').innerHTML=PICKS.map(([r,ts])=>`<div class="rg"><div>${ts.map(n=>{const t=T.find(x=>x.team===n);if(!t)return '';const on=st.sel.has(t.i);
     return `<button data-i="${t.i}" class="${on?'on':''}" aria-pressed="${on}" title="${esc(r)} · ${esc(t.venue)}, ${esc(t.city)}"><i style="background:${t.col}"></i>${esc(n)}</button>`}).join('')}</div></div>`).join('');}
-function renderConfs(){if(!isCol(st.lg))return;
+function renderConfs(){$('selWrap').hidden=st.lg==='CFB'&&st.picks;if(!isCol(st.lg))return;
   const pm=st.lg==='CFB'&&st.picks;$('pickMode').hidden=st.lg!=='CFB';for(const b of $('pickMode').children)b.classList.toggle('on',(b.dataset.v==='1')===st.picks);
   $('confs').hidden=pm;$('picksList').hidden=true;$('confLbl').parentElement.hidden=pm;$('confLbl').textContent='Conferences';
   if(pm){const T2=GEO.teams.CFB,n=[...PICKSET].filter(nm=>{const i=T2.findIndex(x=>x.team===nm);return i>=0&&st.sel.has(i)}).length;$('confOut').textContent=`${n} of ${PICKSET.size}`;return}const T=GEO.teams[st.lg],all=CONFS[st.lg],allOn=all.every(c=>st.confs.has(c));
-  $('confs').innerHTML=`<button class="all${allOn?' on':''}" data-c="*" aria-pressed="${allOn}">All</button>`+all.map(c=>{const on=st.confs.has(c);return `<button data-c="${esc(c)}" class="${on?'on':''}" aria-pressed="${on}">${esc(c)}<small>${T.filter(t=>t.conf===c).length}</small></button>`}).join('');
+  $('confs').innerHTML=`<button class="all${allOn?' on':''}" data-c="*" aria-pressed="${allOn}">All</button>`+all.map(c=>{const on=st.confs.has(c);return `<button data-c="${esc(c)}" class="${on?'on':''}" aria-pressed="${on}" title="${esc(c)} · ${T.filter(t=>t.conf===c).length} teams">${esc(c)}</button>`}).join('');
   const n=all.filter(c=>st.confs.has(c)).length;$('confOut').textContent=`${n} of ${all.length}`;}
 $('pickMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.picks=b.dataset.v==='1';
   renderConfs();drawPins();render();fitLeague(600)});
@@ -675,16 +703,32 @@ ovlG.innerHTML='<g id="ovlRings"></g><g id="ovlDots">'+OVL.map(d=>`<circle class
 $('base').appendChild(ovlG);
 const ovlDots=[...ovlG.querySelectorAll('.od')];st.ovl=false;st.ovlR=50;
 function ovlScale(){const r=Math.max(.5,2.8/Math.sqrt(tf.k));ovlDots.forEach(c=>c.setAttribute('r',r.toFixed(2)))}
-function renderOvl(){if(!st.ovl)return;const sel=lastRows.filter(r=>r.on),R=st.ovlR*MPM,R2=R*R;let n=0;
+function hcpCalc(rows){const R=st.ovlR*MPM,R2=R*R,sel=rows.filter(r=>r.on);let n=0;
+  rows.forEach(r=>{let c=0;for(const d of OVL){const dx=r.x-d[0],dy=r.y-d[1];if(dx*dx+dy*dy<=R2)c++}r.hcp=c});
   OVL.forEach((d,i)=>{let hit=false;for(const r of sel){const dx=r.x-d[0],dy=r.y-d[1];if(dx*dx+dy*dy<=R2){hit=true;break}}ovlDots[i].classList.toggle('in',hit);if(hit)n++});
   $('ovlRings').innerHTML=sel.map(r=>`<circle class="or" cx="${r.x}" cy="${r.y}" r="${R.toFixed(2)}"/>`).join('');
-  const vw=VW(st.lg),pc=OVL.length?n/OVL.length*100:0;
-  $('ovlPct').textContent=(pc<10&&pc>0?pc.toFixed(1):Math.round(pc))+'% coverage';
-  $('ovlTxt').textContent=`${n} of ${OVL.length} locations are within ${st.ovlR} miles of the ${sel.length} selected ${vw}${sel.length===1?'':'s'}.`;
-  $('ovlROut').textContent=st.ovlR+' mi'}
-$('ovlBtn').addEventListener('click',()=>{st.ovl=!st.ovl;$('ovlBtn').setAttribute('aria-pressed',st.ovl);$('ovlBox').hidden=!st.ovl;ovlG.style.display=st.ovl?'':'none';
-  $('ovlBtn').firstChild.nextSibling.textContent=st.ovl?'Hide locations ':'Show locations ';ovlScale();renderOvl()});
-$('ovlR').addEventListener('input',e=>{st.ovlR=+e.target.value;renderOvl()});
+  st.hcpN=n;return n}
+function renderOvl(){if(!st.ovl)return;const sel=lastRows.filter(r=>r.on),n=st.hcpN||0;
+  const L=LEAGUES[st.lg],vw=isCol(st.lg)&&L.sport==='basketball'?'arena':VW(st.lg),pc=OVL.length?n/OVL.length*100:0,pcT=(pc<10&&pc>0?pc.toFixed(1):Math.round(pc))+'%';
+  $('kTitle').textContent=`HCP reach · ${lgLabel()} · ${st.ovlR} mi`;
+  $('kBig').textContent=full(n);
+  $('kCap').textContent=`HCP locations within ${st.ovlR} miles of the ${sel.length} selected ${vw}${sel.length===1?'':'s'}, out of ${OVL.length} mapped.`;
+  $('kVen').textContent=pcT;$('kVenL').textContent='coverage';
+  $('kCom').textContent=sel.length;$('kComL').textContent=`${vw}s selected`;
+  $('kShare').textContent=st.ovlR+' mi';$('kShareL').textContent='coverage radius';
+  $('fun').innerHTML='';$('fun').hidden=true;
+  if(lastSum){lastSum.hcpN=n;lastSum.hcpPc=pcT;lastSum.vw=vw}}
+function setAud(a,quiet){st.aud=a;st.ovl=a==='hcp';document.body.classList.toggle('hcp',st.ovl);
+  for(const b of $('audSeg').children)b.classList.toggle('on',b.dataset.v===a);
+  document.querySelectorAll('.audc').forEach(b=>{const on=b.dataset.aud===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('step2').classList.remove('wait');ovlG.style.display=st.ovl?'':'none';ovlScale();
+  $('ctaTxt').textContent=st.ovl?'Get Your HCP Strategy':'Get Your Fan Strategy';$('dlgH').textContent=st.ovl?'Your HCP strategy':'Your fan strategy';$('reqBtn').textContent=st.ovl?'Request my HCP strategy':'Request my fan strategy';
+  if(st.lg&&quiet!==true)render()}
+$('audSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAud(b.dataset.v)});
+$('audCards').addEventListener('click',e=>{const b=e.target.closest('.audc');if(!b)return;setAud(b.dataset.aud);
+  try{$('step2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(_){}});
+$('ovlR').addEventListener('input',e=>{st.ovlR=+e.target.value;$('ovlROut').textContent=st.ovlR+' mi';setFill($('ovlFill'),10,st.ovlR,10,150);render()});
+setFill($('ovlFill'),10,50,10,150);
 function place(){for(const g of pins.children){const t=GEO.teams[st.lg][+g.dataset.i];g.setAttribute('transform',`translate(${(t.x*tf.k+tf.x).toFixed(1)},${(t.y*tf.k+tf.y).toFixed(1)})`)}}
 function toggle(i){st.sel.has(i)?st.sel.delete(i):st.sel.add(i);render()}
 pins.addEventListener('click',e=>{const g=e.target.closest('.bd');if(g)toggle(+g.dataset.i)});
@@ -700,7 +744,7 @@ function showTip(g,cx,cy){
   } else
   tip.innerHTML=`<h3>${esc(r.team)}</h3><div class="m">${esc(r.venue)} · ${esc(r.city)}${r.conf?` · <b style="color:var(--blue2)">${esc(r.conf)}</b>`:''}</div>${st.cond!==NOCOND?`<div class="m">${CAN.has(r.st)?'Canadian venue · U.S. national rate':`${esc(r.st)} rate vs U.S. · ×${r.lm.toFixed(2)}`}</div>`:''}<dl>
   <dt>Capacity</dt><dd>${full(r.cap)}</dd><dt>Fans per ${LEAGUES[st.lg].unit}</dt><dd>${full(r.A)}</dd>
-  <dt>Unique fans reached</dt><dd>${full(r.uniq)}</dd><dt>Fan reach</dt><dd style="color:var(--green)">${full(r.target)}</dd></dl>
+  ${st.ovl?`<dt>HCP locations within ${st.ovlR} mi</dt><dd style="color:#FF9A3C">${full(r.hcp||0)}</dd>`:`<dt>Unique fans reached</dt><dd>${full(r.uniq)}</dd><dt>Fan reach</dt><dd style="color:var(--green)">${full(r.target)}</dd>`}</dl>
   <div class="m" style="margin:8px 0 0">${r.on?'Included · click to leave out':'Left out · click to include'}</div>`;
   let x=cx-fb.left+14,y=cy-fb.top+14;const th=tip.offsetHeight||200;if(x+270>fb.width)x=cx-fb.left-274;if(y+th>fb.height)y=Math.max(4,cy-fb.top-th-10);
   tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;
@@ -723,7 +767,7 @@ svg.addEventListener('pointerup',e=>{if(!b0)return;const p=vb(e),x0=Math.min(p.x
 
 /* ---------- choose league ---------- */
 function choose(lg){
-  if(!LEAGUES[lg])return;const first=st.lg===null;st.lg=lg;const L=LEAGUES[lg];
+  if(!LEAGUES[lg])return;if(!st.aud)setAud('con',true);const first=st.lg===null;st.lg=lg;const L=LEAGUES[lg];
   st.group=grpOf(lg);LAST[st.group]=lg;renderTabs();renderPick();
   if(L.college)st.confs=new Set(CONFS[lg]);$('confWrap').hidden=!L.college;renderConfs();
   st.sel=new Set(GEO.teams[lg].map((_,i)=>i));st.games=L.H;
@@ -744,13 +788,13 @@ let rq=0;
 function render(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;renderNow()})}
 function renderNow(){
   if(!st.lg)return;const L=LEAGUES[st.lg];
-  const {rows,sh}=calc();lastRows=rows;const on=rows.filter(r=>r.on);
+  const {rows,sh}=calc();lastRows=rows;const on=rows.filter(r=>r.on);if(st.ovl)hcpCalc(rows);
+  $('fun').hidden=false;$('kVenL').textContent='At the venue';$('kComL').textContent='In the community';
   const S=k=>on.reduce((x,r)=>x+r[k],0);
   const tgt=S('target'),imp=S('imp'),att=S('att'),uniq=S('uniq'),lf=uniq&&sh.all?tgt/(uniq*sh.all):1;
   $('ageOut').textContent=`${st.lo}–${st.hi>=85?'85+':st.hi}`;setFill($('ageFill'),st.lo,st.hi,0,85);
   const cupN=on.reduce((x,r)=>x+(r.n||0),0),evN=on.reduce((x,r)=>x+r.ev,0);
   $('gamesOut').textContent=L.track?`${st.games} · ${cupN} of 36 races`:`${st.games} of ${L.H}`;setFill($('gamesFill'),1,st.games,1,L.H);
-  $('eligOut').textContent=st.elig+'%';setFill($('eligFill'),1,st.elig,1,100);
   $('selOut').textContent=`${on.length} of ${rows.length}`;
   $('selAll').classList.toggle('on',on.length===rows.length);
   const sexW={f:'women',m:'men',b:'fans'}[st.sex];
@@ -782,14 +826,14 @@ let lastSum=null;
 const COLS=[['team','Team',0],['cap','Capacity',1],['A','Fans / '+'game',1],['uniq','Unique fans',1],['target','Fan reach',1],['tot','Total reach',1],['imp','Reach visits',1]];
 function renderTable(rows){
   const t=$('tbl'),L=LEAGUES[st.lg];
-  const LC=st.cond!==NOCOND;let cols=L.track?[COLS[0],['ev','Cup races',1],...COLS.slice(1)]:COLS;if(LC)cols=[cols[0],['lm','State rate ×',1],...cols.slice(1)];
+  const LC=st.cond!==NOCOND;let cols=L.track?[COLS[0],['ev','Cup races',1],...COLS.slice(1)]:COLS;if(LC)cols=[cols[0],['lm','State rate ×',1],...cols.slice(1)];if(st.ovl)cols=[...cols,['hcp','HCP locations nearby',1]];
   t.tHead.innerHTML='<tr><th style="cursor:default"><span hidden>Include</span></th>'+cols.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}" aria-sort="${st.sort===k?(st.dir<0?'descending':'ascending'):'none'}">${(L.track&&k==='team'?'Track':l).replace('game',L.unit)}${st.sort===k?(st.dir<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>';
   const s=[...rows].sort((a,b)=>{const k=st.sort;return (typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k])*st.dir});
   t.tBodies[0].innerHTML=s.map(r=>`<tr class="${r.on?'':'offr'}"><td><input type="checkbox" class="chk" data-i="${r.i}" ${r.on?'checked':''} aria-label="Include ${esc(r.team)}"></td>
   <td><div class="tm"><span class="mini" style="background:${r.col};color:${r.txt}${r.ab.length>3?';font-size:8px':''}">${r.ab}</span><div>${esc(r.team)}<small>${L.track?`${esc(r.city)} · ${esc(r.owner)}`:`${esc(r.venue)} · ${esc(r.city)}${r.conf?' · '+esc(r.conf):''}`}</small></div></div></td>
-  ${LC?`<td class="n" title="${CAN.has(r.st)?'Canadian venue: U.S. national rate used':'State rate ÷ U.S. rate'}">${r.st} ×${r.lm.toFixed(2)}</td>`:''}${L.track?`<td class="n">${r.ev}</td>`:''}<td class="n">${full(r.cap)}</td><td class="n">${full(r.A)}</td><td class="n">${full(r.uniq)}</td><td class="n">${full(r.target)}</td><td class="n" style="font-weight:700">${full(r.tot)}</td><td class="n">${full(r.imp)}</td></tr>`).join('');
+  ${LC?`<td class="n" title="${CAN.has(r.st)?'Canadian venue: U.S. national rate used':'State rate ÷ U.S. rate'}">${r.st} ×${r.lm.toFixed(2)}</td>`:''}${L.track?`<td class="n">${r.ev}</td>`:''}<td class="n">${full(r.cap)}</td><td class="n">${full(r.A)}</td><td class="n">${full(r.uniq)}</td><td class="n">${full(r.target)}</td><td class="n" style="font-weight:700">${full(r.tot)}</td><td class="n">${full(r.imp)}</td>${st.ovl?`<td class="n" style="color:#FF9A3C">${full(r.hcp||0)}</td>`:''}</tr>`).join('');
   const on=rows.filter(r=>r.on),S=k=>full(on.reduce((x,r)=>x+r[k],0));
-  t.tFoot.innerHTML=`<tr><td></td><td>Selected (${on.length})</td>${LC?'<td></td>':''}${L.track?`<td class="n">${S('ev')}</td>`:''}<td class="n">${S('cap')}</td><td class="n">${S('A')}</td><td class="n">${S('uniq')}</td><td class="n">${S('target')}</td><td class="n">${S('imp')}</td></tr>`;
+  t.tFoot.innerHTML=`<tr><td></td><td>Selected (${on.length})</td>${LC?'<td></td>':''}${L.track?`<td class="n">${S('ev')}</td>`:''}<td class="n">${S('cap')}</td><td class="n">${S('A')}</td><td class="n">${S('uniq')}</td><td class="n">${S('target')}</td><td class="n">${S('tot')}</td><td class="n">${S('imp')}</td>${st.ovl?`<td class="n" title="Unique locations within reach of any selected venue">${full(st.hcpN||0)}</td>`:''}</tr>`;
 }
 function renderSrc(){const rows=Object.entries(LSRC).map(([c,x])=>{const r=LRATE[c];const top=r?Object.entries(r).sort((a,b)=>b[1][0]-a[1][0]):[];
   return `<tr><td><b>${esc(c)}</b></td><td>${esc(x.src)}${x.url?`<br><a href="${x.url}" target="_blank" rel="noopener" style="color:var(--blue2)">${esc(x.url.replace(/^https:\/\//,''))}</a>`:''}</td><td>${esc(x.yr)}</td><td>${esc(x.measure)}<br><span style="color:var(--mut)">${esc(x.us)}</span>${top.length?`<br><span style="color:var(--mut)">Highest ${top[0][0]} ${(+top[0][1][0]).toFixed(1)} · lowest ${top[top.length-1][0]} ${(+top[top.length-1][1][0]).toFixed(1)}</span>`:''}</td></tr>`}).join('');
@@ -829,10 +873,18 @@ $('p-ass').addEventListener('input',e=>{const el=e.target,v=+el.value;if(isNaN(v
 $('p-ass').addEventListener('change',e=>{if(e.target.id==='pcSel'){$('p-ass').dataset.cond=e.target.value;const s=st.cond;st.cond=e.target.value;renderAss();st.cond=s}});
 $('p-ass').addEventListener('click',e=>{if(e.target.id==='resetAss'){ASS=clone(DEF_ASS);PREV=clone(DEF_PREV);save();renderAss();render()}});
 
-function briefText(){const s=lastSum;if(!s)return '';const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
+function hcpBrief(s){const top=[...s.on].sort((a,b)=>(b.hcp||0)-(a.hcp||0)).slice(0,5);
+  $('brief').innerHTML=`<div class="brief"><div><span>Audience</span><b>HCP locations within ${st.ovlR} miles of the selected ${s.vw||'stadium'}s · ${esc(lgLabel())}</b></div><div><span>HCP locations reached</span><b style="color:#FF9A3C">${full(s.hcpN||0)} of ${OVL.length}</b></div>
+   <div><span>Coverage</span><b>${s.hcpPc||'0%'}</b></div><div><span>${s.L.track?'Tracks':'Venues'} selected</span><b>${s.on.length}</b></div></div>
+   ${top.length?`<p class="note" style="margin:0 0 4px">Venues with the most HCP locations nearby</p><ul class="tops">${top.map(r=>`<li><span>${esc(r.team)}</span><b>${full(r.hcp||0)}</b></li>`).join('')}</ul>`:'<p class="note">No venues selected yet.</p>'}`;
+  $('reqForm').hidden=false;$('reqDone').hidden=true;
+  try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+function briefText(){const s=lastSum;if(!s)return '';
+  if(st.ovl){const top=[...s.on].sort((a,b)=>(b.hcp||0)-(a.hcp||0)).slice(0,5);
+    return [`Superfan Health · HCP strategy request · Prepared for Viking Therapeutics`,`Audience: HCP locations within ${st.ovlR} miles of the selected venues`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Venues: ${s.on.length} of ${lastRows.length}`,`HCP locations reached: ${full(s.hcpN||0)} of ${OVL.length} (${s.hcpPc||'0%'})`,`Top venues: ${top.map(r=>`${r.team} (${full(r.hcp||0)})`).join('; ')}`].join('\n')}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
   return [`Superfan Health · Fan strategy request · Prepared for Viking Therapeutics`,`Viking indication: ${st.mode==='pharma'?brand()[0]+' ('+brand()[1]+')':'n/a'}`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Audience: ${$('kTitle').textContent.replace(/^(Fan|Total) reach · /,'')}`,`${s.L.track?'Tracks':'Stadiums'}: ${s.on.length} of ${lastRows.length}`,`Events: ${s.evTxt}`,
    `Total reach: ${full(s.tot)} (${st.mult}× community multiplier)`,`Fan reach at the venue: ${full(s.tgt)} unique fans`,`Community reach: ${full(s.com)}`,`Fan reach visits: ${full(s.imp)}`,`Total attendance: ${full(s.att)}`,`Top stadiums: ${top.map(r=>`${r.team} (${full(r.target)})`).join('; ')}`,`Estimates use placeholder assumptions.`].join('\n')}
-$('ctaBtn').addEventListener('click',()=>{const s=lastSum;if(!s)return;const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
+$('ctaBtn').addEventListener('click',()=>{const s=lastSum;if(!s)return;if(st.ovl){hcpBrief(s);return}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
   $('brief').innerHTML=`<div class="brief"><div><span>Audience</span><b>${esc($('kTitle').textContent.replace(/^(Fan|Total) reach · /,''))}</b></div><div><span>Total reach (${st.mult}× community)</span><b style="color:var(--green)">${full(s.tot)}</b></div>
    <div><span>${s.L.track?'Tracks · races':'Stadiums · home '+(s.L.unit==='match'?'matches':'games')}</span><b>${s.on.length} · ${s.L.track?s.on.reduce((x,r)=>x+r.ev,0):st.games}</b></div><div><span>At the venue · in the community</span><b>${fmt(s.tgt)} · ${fmt(s.com)}</b></div></div>
    ${top.length?`<p class="note" style="margin:0 0 4px">Top stadiums by fan reach</p><ul class="tops">${top.map(r=>`<li><span>${esc(r.team)}</span><b>${full(r.target)}</b></li>`).join('')}</ul>`:'<p class="note">No stadiums selected yet.</p>'}`;
@@ -843,7 +895,7 @@ $('reqForm').addEventListener('submit',e=>{e.preventDefault();const n=e.target.n
 $('copyBrief').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(briefText());e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked by browser'}setTimeout(()=>e.target.textContent='Copy summary',1800)});
 
 const setH=()=>document.documentElement.style.setProperty('--hdr',document.querySelector('.top').offsetHeight+'px');setH();addEventListener('resize',setH);
-const h=location.hash.slice(1).toUpperCase();choose(LEAGUES[h]?h:'CFB');
+const h=location.hash.slice(1).toUpperCase();if(LEAGUES[h])choose(h);
 }
 </script>
 </body>
