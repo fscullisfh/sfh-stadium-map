@@ -331,6 +331,7 @@ body:not(.hcp) .hcp-only{display:none!important}
 body.hcp .kpi{background:linear-gradient(135deg,rgba(42,20,6,.94),rgba(232,131,58,.85))}
 body.hcp .kpi .sub span{color:#FFE2C7}
 body.hcp .ksent{color:#FFE9D6}
+@media(min-width:981px){.ctl{bottom:auto;height:auto;max-height:calc(100% - 32px)}.ctlscroll{padding-bottom:20px}}
 .hcp-only .lbl output{color:#FF9A3C}
 .single #ovlR{-webkit-appearance:none;appearance:none;accent-color:auto;height:30px;background:none}
 </style>
@@ -413,7 +414,6 @@ body.hcp .ksent{color:#FFE9D6}
         <div class="hcpx"><b>644 HCP targets</b> are plotted on the map. Orange dots inside a ring are within reach of a selected venue.</div>
       </div>
     </div>
-    <button class="ctabtn" id="ctaBtn"><span id="ctaTxt">Get Your Fan Strategy</span> <span aria-hidden="true">→</span></button>
   </aside>
 
   <section class="stage">
@@ -723,7 +723,7 @@ function setAud(a,quiet){st.aud=a;st.ovl=a==='hcp';document.body.classList.toggl
   for(const b of $('audSeg').children)b.classList.toggle('on',b.dataset.v===a);
   document.querySelectorAll('.audc').forEach(b=>{const on=b.dataset.aud===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('step2').classList.remove('wait');ovlG.style.display=st.ovl?'':'none';ovlScale();
-  $('ctaTxt').textContent=st.ovl?'Get Your HCP Strategy':'Get Your Fan Strategy';$('dlgH').textContent=st.ovl?'Your HCP strategy':'Your fan strategy';$('reqBtn').textContent=st.ovl?'Request my HCP strategy':'Request my fan strategy';
+  $('dlgH').textContent=st.ovl?'Your HCP strategy':'Your fan strategy';$('reqBtn').textContent=st.ovl?'Request my HCP strategy':'Request my fan strategy';
   if(st.lg&&quiet!==true)render()}
 $('audSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAud(b.dataset.v)});
 $('audCards').addEventListener('click',e=>{const b=e.target.closest('.audc');if(!b)return;setAud(b.dataset.aud);
@@ -885,7 +885,7 @@ function briefText(){const s=lastSum;if(!s)return '';
     return [`Superfan Health · HCP strategy request · Prepared for Viking Therapeutics`,`Audience: HCP targets within ${st.ovlR} miles of the selected venues`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Venues: ${s.on.length} of ${lastRows.length}`,`HCP targets reached: ${full(s.hcpN||0)} of ${OVL.length} (${s.hcpPc||'0%'})`,`Top venues: ${top.map(r=>`${r.team} (${full(r.hcp||0)})`).join('; ')}`].join('\n')}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
   return [`Superfan Health · Fan strategy request · Prepared for Viking Therapeutics`,`Viking indication: ${st.mode==='pharma'?brand()[0]+' ('+brand()[1]+')':'n/a'}`,`League: ${isCol(st.lg)?LEAGUES[st.lg].name+' · '+confLabel():st.lg}`,`Audience: ${$('kTitle').textContent.replace(/^(Fan|Total) reach · /,'')}`,`${s.L.track?'Tracks':'Stadiums'}: ${s.on.length} of ${lastRows.length}`,`Events: ${s.evTxt}`,
    `Total reach: ${full(s.tot)} (${st.mult}× community multiplier)`,`Fan reach at the venue: ${full(s.tgt)} unique fans`,`Community reach: ${full(s.com)}`,`Fan reach visits: ${full(s.imp)}`,`Total attendance: ${full(s.att)}`,`Top stadiums: ${top.map(r=>`${r.team} (${full(r.target)})`).join('; ')}`,`Estimates use placeholder assumptions.`].join('\n')}
-$('ctaBtn').addEventListener('click',()=>{const s=lastSum;if(!s)return;if(st.ovl){hcpBrief(s);return}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
+if($('ctaBtn'))$('ctaBtn').addEventListener('click',()=>{const s=lastSum;if(!s)return;if(st.ovl){hcpBrief(s);return}const top=[...s.on].sort((a,b)=>b.target-a.target).slice(0,5);
   $('brief').innerHTML=`<div class="brief"><div><span>Audience</span><b>${esc($('kTitle').textContent.replace(/^(Fan|Total) reach · /,''))}</b></div><div><span>Total reach (${st.mult}× community)</span><b style="color:var(--green)">${full(s.tot)}</b></div>
    <div><span>${s.L.track?'Tracks · races':'Stadiums · home '+(s.L.unit==='match'?'matches':'games')}</span><b>${s.on.length} · ${s.L.track?s.on.reduce((x,r)=>x+r.ev,0):st.games}</b></div><div><span>At the venue · in the community</span><b>${fmt(s.tgt)} · ${fmt(s.com)}</b></div></div>
    ${top.length?`<p class="note" style="margin:0 0 4px">Top stadiums by fan reach</p><ul class="tops">${top.map(r=>`<li><span>${esc(r.team)}</span><b>${full(r.target)}</b></li>`).join('')}</ul>`:'<p class="note">No stadiums selected yet.</p>'}`;
