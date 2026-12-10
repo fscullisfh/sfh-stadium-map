@@ -131,7 +131,7 @@ input[type=range]::-moz-range-track{background:transparent}
 .kpi{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;background:linear-gradient(120deg,#0A1A3F,#1F4BFF);color:#fff;border:0}
 .kpi .big{font:800 clamp(40px,5.4vw,64px)/1 'Archivo',sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .kpi .cap{font-size:14px;color:#C9D4FF;margin-top:6px}
-.kpi .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .kpi .sub b{display:block;font:700 22px 'Archivo',sans-serif;white-space:nowrap}
 .kpi .sub span{font-size:12px;color:#C9D4FF}
 .fun{display:flex;flex-direction:column;gap:9px;align-self:center}
@@ -529,6 +529,7 @@ dialog.rec .srch .rl{max-width:110ch}
 #srcT td.pos{color:var(--mut);font:800 13px 'Archivo',sans-serif;width:30px}
 body.hcp .kpi .sub{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpi .sub{row-gap:10px}
+.kpi .sub span{line-height:1.3}
 </style>
 </head>
 <body>
@@ -1249,10 +1250,10 @@ function renderNow(){
   let eW=0;on.forEach(r=>{const b=bestS(r.st);if(b!=null)eW+=r.target*b});const elS=venAll?eW/venAll:0;
   $('kBig').textContent=full(totAll);
   $('kCap').textContent=`Total people reached at the ${on.length} selected ${vw}${on.length===1?'':'s'} and in their communities: ${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi} over ${evTxt}${m?`, plus the people they tell (${mx(m).replace('×','')} each)`:''}.`;
-  $('kVen').textContent=fmt(venAll);$('kVenL').textContent='total fans at the venues';
-  $('kCom').textContent=m?'+'+fmt(comAll):'0';$('kComL').textContent='additional people they tell in the community';
-  $('kShare').textContent=pct(obS);$('kShareL').textContent='of these people likely living with obesity';
-  $('kElig').textContent=pct(elS);$('kEligL').textContent='most eligible to get a GLP-1 (covered or can pay)';
+  $('kVen').textContent=fmt(venAll);$('kVenL').textContent='fans at the venues';
+  $('kCom').textContent=m?'+'+fmt(comAll):'0';$('kComL').textContent='more they tell';
+  $('kShare').textContent=pct(obS);$('kShareL').textContent='likely living with obesity';
+  $('kElig').textContent=pct(elS);$('kEligL').textContent='most eligible for a GLP-1';
   $('kShare').parentElement.title=`${fmt(tgt)} of the ${fmt(venAll)} fans at the venues are likely living with obesity (state obesity rates by age and sex). The people they tell are assumed to have the same mix.`;
   $('kEligW').title=`About ${fmt(eW)} fans at the venues (plus the same share of the people they tell) have obesity and live where a GLP-1 is most attainable: their plan covers it, or they can pay $${st.price}/month in cash at no more than ${st.spend}% of income.`;
   $('fun').innerHTML=[['All fans',1,fmt(uniq)],[{f:'Women',m:'Men',b:'Both sexes'}[st.sex],sh.sexS,pct(sh.sexS)],['In age range',sh.ageS,pct(sh.ageOnly)],
