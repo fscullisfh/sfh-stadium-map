@@ -131,7 +131,7 @@ input[type=range]::-moz-range-track{background:transparent}
 .kpi{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;background:linear-gradient(120deg,#0A1A3F,#1F4BFF);color:#fff;border:0}
 .kpi .big{font:800 clamp(40px,5.4vw,64px)/1 'Archivo',sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .kpi .cap{font-size:14px;color:#C9D4FF;margin-top:6px}
-.kpi .sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .kpi .sub b{display:block;font:700 22px 'Archivo',sans-serif;white-space:nowrap}
 .kpi .sub span{font-size:12px;color:#C9D4FF}
 .fun{display:flex;flex-direction:column;gap:9px;align-self:center}
@@ -527,6 +527,8 @@ dialog.rec .srch .rl{max-width:110ch}
 .recg.one{grid-template-columns:1fr}
 .rbp{margin:-4px 0 10px;font-size:13px;color:#C9D2E6}
 #srcT td.pos{color:var(--mut);font:800 13px 'Archivo',sans-serif;width:30px}
+body.hcp .kpi .sub{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi .sub{row-gap:10px}
 </style>
 </head>
 <body>
@@ -635,6 +637,7 @@ dialog.rec .srch .rl{max-width:110ch}
           <div><b id="kVen"></b><span id="kVenL">At the venue</span></div>
           <div><b id="kCom"></b><span id="kComL">In the community</span></div>
           <div><b id="kShare"></b><span id="kShareL">of fans match the condition</span></div>
+          <div id="kEligW"><b id="kElig"></b><span id="kEligL">could get a GLP-1</span></div>
         </div>
       </div>
       <div class="fun" id="fun"></div>
@@ -1147,7 +1150,7 @@ function renderOvl(){if(!st.ovl)return;const sel=lastRows.filter(r=>r.on),n=st.h
   $('kVen').textContent=pcT;$('kVenL').textContent='coverage';
   $('kCom').textContent=sel.length;$('kComL').textContent=`${vw}s selected`;
   $('kShare').textContent=st.ovlR+' mi';$('kShareL').textContent='reach radius';
-  $('fun').innerHTML='';$('fun').hidden=true;$('kShare').parentElement.hidden=false;
+  $('fun').innerHTML='';$('fun').hidden=true;$('kShare').parentElement.hidden=false;$('kEligW').hidden=true;
   if(lastSum){lastSum.hcpN=n;lastSum.hcpPc=pcT;lastSum.vw=vw}}
 function tgtPopFill(){const m='<span style="display:block;margin-top:8px;color:var(--mut)">Full detail: open “Stadium breakdown, assumptions and method” below the map (How it’s calculated and Sources tabs).</span>';
   $('tgtPop').innerHTML=st.aud==='hcp'
@@ -1223,7 +1226,7 @@ function render(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;renderNow()})}
 function renderNow(){
   if(!st.lg)return;const L=LEAGUES[st.lg];
   const {rows,sh}=calc();lastRows=rows;const on=rows.filter(r=>r.on);if(st.ovl)hcpCalc(rows);
-  $('fun').hidden=true;$('fun').innerHTML='';$('kShare').parentElement.hidden=true;$('kVenL').textContent='Fans at the game';$('kComL').textContent='People they tell';
+  $('fun').hidden=true;$('fun').innerHTML='';$('kShare').parentElement.hidden=false;$('kEligW').hidden=false;$('kVenL').textContent='At the venue';$('kComL').textContent='In the community';
   const S=k=>on.reduce((x,r)=>x+r[k],0);
   const tgt=S('target'),imp=S('imp'),att=S('att'),uniq=S('uniq'),lf=uniq&&sh.all?tgt/(uniq*sh.all):1;
   $('ageOut').textContent=`${st.lo}–${st.hi>=85?'85+':st.hi}`;setFill($('ageFill'),st.lo,st.hi,0,85);
@@ -1243,9 +1246,13 @@ function renderNow(){
   const who=st.mode==='pharma'?` with ${lcc(brand()[0])}`:st.cond===NOCOND?'':` with ${lcc(st.cond)}`;
   const base=`${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi}${who} at ${on.length} ${vw}${on.length===1?'':'s'} over ${evTxt}`;
   const fansTxt=`${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi}${who}`,whereTxt=`at ${on.length} ${vw}${on.length===1?'':'s'} over ${evTxt}`;
-  $('kCap').textContent=m?`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}, plus ${fmt(com)} people they tell in their communities (each fan tells ${mx(m).replace('×','')}).`:`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}.`;
+  $('kCap').textContent=m?`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}, plus ${fmt(com)} people they tell in their communities (${mx(m).replace('×','')} each).`:`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}.`;
   $('kShareL').textContent=st.mode==='pharma'?`of fans with ${lcc(brand()[0])}`:st.cond===NOCOND?'of fans match the sex and age':'of fans match the condition';
   $('kVen').textContent=fmt(tgt);$('kCom').textContent=fmt(com);$('kShare').textContent=pct(sh.all*lf);
+  $('kShareL').textContent='of fans at the venue have obesity';
+  let eW=0,eT=0;on.forEach(r=>{const b=bestS(r.st);if(b!=null){eW+=r.target*b;eT+=r.target}});const elig=eT?eW/eT:null;
+  $('kElig').textContent=elig==null?'—':Math.round(elig*100)+'%';$('kEligL').textContent='of them could get a GLP-1 (covered or can pay)';
+  $('kEligW').title=`Share of the fans with obesity at these venues whose state makes a GLP-1 most attainable: their health plan covers it, or their household can pay $${st.price}/month in cash (no more than ${st.spend}% of income). Weighted by each venue's fans.`;
   $('fun').innerHTML=[['All fans',1,fmt(uniq)],[{f:'Women',m:'Men',b:'Both sexes'}[st.sex],sh.sexS,pct(sh.sexS)],['In age range',sh.ageS,pct(sh.ageOnly)],
     [st.mode==='pharma'?'Has '+lcc(brand()[0]):st.cond===NOCOND?'Any condition':'Has condition',sh.all*lf,pct(sh.condS*lf)]].map(([l,w,o])=>`<div class="r"><span>${esc(l)}</span><div class="bar"><i style="width:${Math.max(.6,w*100)}%"></i></div><output>${o}</output></div>`).join('');
   for(const g of pins.children){const o=st.sel.has(+g.dataset.i);g.classList.toggle('off',!o);g.setAttribute('aria-checked',o)}
