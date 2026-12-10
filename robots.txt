@@ -1,2 +1,23 @@
-User-agent: *
+# OpenAI (Blocks training; keeps ChatGPT Search open)
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic (Blocks training; keeps Claude search citations open)
+User-agent: ClaudeBot
+Disallow: /
+
+# Google (Blocks Gemini training & grounding; keeps Google Search & AI Overviews open)
+User-agent: Google-Extended
+Disallow: /
+
+# Meta (Blocks AI training)
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+# Apple (Blocks Apple Intelligence training)
+User-agent: Applebot-Extended
+Disallow: /
+
+# Common Crawl (Blocks open-source dataset scraping)
+User-agent: CCBot
 Disallow: /
