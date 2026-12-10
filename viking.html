@@ -1238,21 +1238,23 @@ function renderNow(){
   const condTxt=st.mode==='pharma'?` with ${lcc(brand()[0])}`:st.cond===NOCOND?'':` with ${lcc(st.cond)}`;
   $('kTitle').textContent=`${st.mult?'Total reach':'Fan reach'} · ${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi}${condTxt}`;
   const m=st.mult,com=tgt*m,tot=tgt+com,mx=v=>(v%1?v.toFixed(1):v)+'×';
-  $('kBig').textContent=full(tot);
+  /* reach box: everyone reached at the venues and in the community */
   $('multOut').textContent=mx(m);setFill($('multFill'),0,m,0,10);
   $('multNote').textContent=m?`Each fan reached at the game tells ${m===1?'1 more person':mx(m).replace('×','')+' more people'}, added to total reach. Set to 0× to count only fans at the venue.`:'0× counts only fans reached at the venue.';
   const gW=st.games===1?L.unit:(L.unit==='match'?'matches':'games');
   const vw=isCol(st.lg)&&L.sport==='basketball'?'arena':VW(st.lg),evTxt=L.track?`${cupN} Cup race${cupN===1?'':'s'}${evN>cupN?` plus ${evN-cupN} exhibition and support race${evN-cupN===1?'':'s'}`:''}`:`${st.games} home ${gW}`;
   const who=st.mode==='pharma'?` with ${lcc(brand()[0])}`:st.cond===NOCOND?'':` with ${lcc(st.cond)}`;
   const base=`${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi}${who} at ${on.length} ${vw}${on.length===1?'':'s'} over ${evTxt}`;
-  const fansTxt=`${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi}${who}`,whereTxt=`at ${on.length} ${vw}${on.length===1?'':'s'} over ${evTxt}`;
-  $('kCap').textContent=m?`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}, plus ${fmt(com)} people they tell in their communities (${mx(m).replace('×','')} each).`:`People reached: ${fmt(tgt)} ${fansTxt} ${whereTxt}.`;
-  $('kShareL').textContent=st.mode==='pharma'?`of fans with ${lcc(brand()[0])}`:st.cond===NOCOND?'of fans match the sex and age':'of fans match the condition';
-  $('kVen').textContent=fmt(tgt);$('kCom').textContent=fmt(com);$('kShare').textContent=pct(sh.all*lf);
-  $('kShareL').textContent='of fans at the venue have obesity';
-  let eW=0,eT=0;on.forEach(r=>{const b=bestS(r.st);if(b!=null){eW+=r.target*b;eT+=r.target}});const elig=eT?eW/eT:null;
-  $('kElig').textContent=elig==null?'—':Math.round(elig*100)+'%';$('kEligL').textContent='of them could get a GLP-1 (covered or can pay)';
-  $('kEligW').title=`Share of the fans with obesity at these venues whose state makes a GLP-1 most attainable: their health plan covers it, or their household can pay $${st.price}/month in cash (no more than ${st.spend}% of income). Weighted by each venue's fans.`;
+  const venAll=uniq*sh.ageS,comAll=venAll*m,totAll=venAll+comAll,obS=venAll?tgt/venAll:0;
+  let eW=0;on.forEach(r=>{const b=bestS(r.st);if(b!=null)eW+=r.target*b});const elS=venAll?eW/venAll:0;
+  $('kBig').textContent=full(totAll);
+  $('kCap').textContent=`Total people reached at the ${on.length} selected ${vw}${on.length===1?'':'s'} and in their communities: ${lgLabel()} ${sexW} aged ${st.lo}–${st.hi>=85?'85+':st.hi} over ${evTxt}${m?`, plus the people they tell (${mx(m).replace('×','')} each)`:''}.`;
+  $('kVen').textContent=fmt(venAll);$('kVenL').textContent='total fans at the venues';
+  $('kCom').textContent=m?'+'+fmt(comAll):'0';$('kComL').textContent='additional people they tell in the community';
+  $('kShare').textContent=pct(obS);$('kShareL').textContent='of these people likely living with obesity';
+  $('kElig').textContent=pct(elS);$('kEligL').textContent='most eligible to get a GLP-1 (covered or can pay)';
+  $('kShare').parentElement.title=`${fmt(tgt)} of the ${fmt(venAll)} fans at the venues are likely living with obesity (state obesity rates by age and sex). The people they tell are assumed to have the same mix.`;
+  $('kEligW').title=`About ${fmt(eW)} fans at the venues (plus the same share of the people they tell) have obesity and live where a GLP-1 is most attainable: their plan covers it, or they can pay $${st.price}/month in cash at no more than ${st.spend}% of income.`;
   $('fun').innerHTML=[['All fans',1,fmt(uniq)],[{f:'Women',m:'Men',b:'Both sexes'}[st.sex],sh.sexS,pct(sh.sexS)],['In age range',sh.ageS,pct(sh.ageOnly)],
     [st.mode==='pharma'?'Has '+lcc(brand()[0]):st.cond===NOCOND?'Any condition':'Has condition',sh.all*lf,pct(sh.condS*lf)]].map(([l,w,o])=>`<div class="r"><span>${esc(l)}</span><div class="bar"><i style="width:${Math.max(.6,w*100)}%"></i></div><output>${o}</output></div>`).join('');
   for(const g of pins.children){const o=st.sel.has(+g.dataset.i);g.classList.toggle('off',!o);g.setAttribute('aria-checked',o)}
